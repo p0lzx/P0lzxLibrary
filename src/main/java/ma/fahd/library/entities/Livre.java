@@ -10,7 +10,8 @@ import lombok.NoArgsConstructor;
 import ma.fahd.library.repositories.LivreRepo;
 import org.hibernate.annotations.IdGeneratorType;
 
-@Entity // To indicate that it's a jpa persistent entity -- what is jpa entity? and what is persistent entity?
+@Entity // To indicate that it's a jpa persistent entity -- what is jpa entity? -> java class that maps to a relational DB
+// and what is persistent entity? -> each saved instance corresponds to a row
 @Data @AllArgsConstructor @NoArgsConstructor //why do we initialize constructors ?
 public class Livre{
     @Id
