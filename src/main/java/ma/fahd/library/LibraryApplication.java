@@ -4,6 +4,7 @@
 
 package ma.fahd.library;
 
+import lombok.AllArgsConstructor;
 import ma.fahd.library.entities.Livre;
 import ma.fahd.library.repositories.LivreRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,8 +14,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
 @SpringBootApplication // re-explanation
+@AllArgsConstructor // only needed constructor since spring knows which constructor to use when instantiating objects
 public class LibraryApplication implements CommandLineRunner { //CLR executes the code after spring started and implements is for run method
     //@Autowired // ik that this automates the DI process -- but how ? and more infos if available -- IDE said that it's not recommended in this case
+    //it's not recommended since constructor injection is a better alternative (also using ONLY @AllArgsConstructor)
     LivreRepo livreRepo;
 
     public static void main(String[] args) {
@@ -25,17 +28,17 @@ public class LibraryApplication implements CommandLineRunner { //CLR executes th
     public void run(String... args){
         Livre livre1 = new Livre();
         livre1.setTitre("contrat social");
-        livreRepo.save(livre1); //saving the object into DB -- JPA converts entity obj to insert SQL query
+        livreRepo.save(livre1); //saving the object into DB -- JPA converts entity obj to insert HQL query
         System.out.println("Saved successfuully");
     }
 
-    @Bean // short-term / test
-    public CommandLineRunner load(LivreRepo l){
-        return args -> {
-            l.save(new Livre(1L, "Traité TP"));
-            System.out.println("Saved successfuully");
-        };
-    }
+//    @Bean // short-term / test
+//    public CommandLineRunner load(LivreRepo l){
+//        return args -> {
+//            l.save(new Livre(1L, "Traité TP"));
+//            System.out.println("Saved successfuully");
+//        };
+//    }
 
 
 }

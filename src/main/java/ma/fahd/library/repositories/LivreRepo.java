@@ -5,5 +5,5 @@ import org.springframework.data.jpa.repository.JpaRepository; // the most genera
 import org.springframework.data.repository.CrudRepository; // is also usable for crud operations (used in Data common and more particular(bad) than jparepo)
 
 
-public interface LivreRepo extends JpaRepository<Livre,Long> { // interface for database operations on the Student entity. (Entity, type PK)
+public interface LivreRepo extends JpaRepository<Livre,Long> { // interface for database operations on the Livre entity. (save, add, find...)
 }
