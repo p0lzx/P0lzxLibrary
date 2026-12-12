@@ -7,4 +7,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface LivreRepo extends JpaRepository<Livre,Long> { // interface for database operations on the Livre entity. (save, add, find...)
+    Livre findByTitre(String titre);
 }
