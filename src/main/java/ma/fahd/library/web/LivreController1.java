@@ -14,7 +14,7 @@ import java.util.List;
 
 @Controller//Controller suggested by DispatcherServlet
 public class LivreController1 {
-    @RequestMapping(path="/coco", method= RequestMethod.GET) // HandlerMapping (with path or value -- same thing)
+    @RequestMapping(path="/cocos", method= RequestMethod.GET) // HandlerMapping (with path or value -- same thing)
     @ResponseBody // ViewResolver
     public String coucou(){
         return "Hello";

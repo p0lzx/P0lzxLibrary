@@ -6,5 +6,5 @@ import org.springframework.data.jpa.repository.JpaRepository; // the most genera
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface DocumentRepo extends JpaRepository<Document,String> { // interface for database operations on the Document entity. (save, add, find...)
+public interface DocumentRepo extends JpaRepository<Document,Long> { // interface for database operations on the Document entity. (save, add, find...)
 }
